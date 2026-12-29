@@ -28,6 +28,8 @@ class AlienInvasion:
 
             self._check_events()
 
+            self.ship.update()
+
             self._update_screen()
             
 
@@ -40,6 +42,12 @@ class AlienInvasion:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 sys.exit()
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_RIGHT:
+                    self.ship.moving_right = True
+            elif event.type == pygame.KEYUP:
+                if event.key == pygame.K_RIGHT:
+                    self.ship.moving_right = False  
 
 
     def _update_screen(self):
